@@ -33,12 +33,7 @@ export default class AssembleiaRepository extends Repository {
 
             let sql = " INSERT INTO tb_assembleia (ass_numero, con_id, ass_data, cot_id) VALUES (?, ?, ?, ?)";
 
-            let valores = [
-                i,
-                consorcioId,
-                dataAssembleia,
-                null 
-            ];
+            let valores = [i, consorcioId, dataAssembleia, null];
 
             await this.banco.ExecutaComandoNonQuery(sql, valores);
         }
@@ -64,24 +59,16 @@ export default class AssembleiaRepository extends Repository {
     //atualizar assembleia
     async registrarResultado(ass_id, cot_id){
 
-    let sql = `
-        UPDATE tb_assembleia
-        SET cot_id = ?
-        WHERE ass_id = ?
-    `;
+        let sql = `UPDATE tb_assembleia SET cot_id = ? WHERE ass_id = ?`;
 
-    let valores = [cot_id, ass_id]
+        let valores = [cot_id, ass_id]
 
-    return await this.banco.ExecutaComandoNonQuery(sql, valores);
-}
+        return await this.banco.ExecutaComandoNonQuery(sql, valores);
+    }
 
     async buscarPorId(id){
 
-        let sql = `
-            SELECT *
-            FROM tb_assembleia
-            WHERE ass_id = ?
-        `;
+        let sql = `SELECT * FROM tb_assembleia WHERE ass_id = ?`;
 
         let valores = [id];
 
@@ -96,21 +83,16 @@ export default class AssembleiaRepository extends Repository {
 
    async listarPorConsorcio(con_id){
 
-    let sql = `
-        SELECT *
-        FROM tb_assembleia
-        WHERE con_id = ?
-        ORDER BY ass_data ASC
-    `;
+        let sql = ` SELECT * FROM tb_assembleia WHERE con_id = ? ORDER BY ass_data ASC`;
 
-    let valores = [con_id];
-    let rows = await this.banco.ExecutaComando(sql, valores);
-    let lista = [];
+        let valores = [con_id];
+        let rows = await this.banco.ExecutaComando(sql, valores);
+        let lista = [];
 
-    for(let row of rows){
-        lista.push(AssembleiaEntity.toMap(row));
+        for(let row of rows){
+            lista.push(AssembleiaEntity.toMap(row));
+        }
+
+        return lista;
     }
-
-    return lista;
-}
 }

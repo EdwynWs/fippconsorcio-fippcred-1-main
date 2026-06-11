@@ -10,11 +10,7 @@ export default class MovimentacaoConsorcioRepository extends Repository{
 
         async registrar(entidade){
 
-        let sql = `
-            INSERT INTO tb_movimentacaoconsorcio
-            (con_id, pag_id, ass_id, mov_tipo, mov_valor, mov_data)
-            VALUES (?, ?, ?, ?, ?, NOW())
-        `;
+        let sql = "INSERT INTO tb_movimentacaoconsorcio (con_id, pag_id, ass_id, mov_tipo, mov_valor, mov_data) VALUES (?, ?, ?, ?, ?, NOW())";
 
            let valores = [
         typeof entidade.conId === "object"

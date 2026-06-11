@@ -15,9 +15,6 @@ export default function ConsorciosPage() {
 
     async function carregarConsorcios() {
         const resposta = await ApiClient.get("consorcio/disponiveis");
-console.log(resposta[0]);
-console.log(typeof resposta[0].imagem);
-console.log(resposta[0].imagem);
         if (resposta) {
             setConsorcios(resposta);
         }

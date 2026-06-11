@@ -85,10 +85,7 @@ export default class CotaController {
             });
         }
 
-        let jaParticipa = await this.#repoCota.buscarPorUsuarioEConsorcio(
-            usuId,
-            cota.con_id
-        );
+        let jaParticipa = await this.#repoCota.buscarPorUsuarioEConsorcio(usuId, cota.con_id);
 
         if (jaParticipa) {
             await this.#repo.banco.Rollback();
@@ -152,11 +149,7 @@ export default class CotaController {
                 });
             }
 
-            let jaParticipa =
-                await this.#repoCota.buscarPorUsuarioEConsorcio(
-                    usuarioId,
-                    consorcioId
-                );
+            let jaParticipa = await this.#repoCota.buscarPorUsuarioEConsorcio(usuarioId, consorcioId);
 
             if (jaParticipa) {
                 await this.#repo.banco.Rollback();
@@ -228,19 +221,19 @@ export default class CotaController {
     }
 
     async listarGestao(req, res) {
-    try {
-        let usuId = req.usuario.usu_id;
+        try {
+            let usuId = req.usuario.usu_id;
 
-        let cotas = await this.#repoCota.listarCotasDosMeusConsorcios(usuId);
+            let cotas = await this.#repoCota.listarCotasDosMeusConsorcios(usuId);
 
-        return res.status(200).json(cotas);
+            return res.status(200).json(cotas);
 
-    } catch (error) {
-        console.error(error);
+        } catch (error) {
+            console.error(error);
 
-        return res.status(500).json({
-            msg: "Erro ao listar cotas dos seus consórcios"
-        });
+            return res.status(500).json({
+                msg: "Erro ao listar cotas dos seus consórcios"
+            });
+        }
     }
-   }
 }

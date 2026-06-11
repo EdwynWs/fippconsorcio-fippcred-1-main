@@ -9,6 +9,7 @@ export default class ImagemConsorcioRepository extends Repository{
     }
 
     async gravar(entidade){
+        
         let sql = "insert into tb_imagem_consorcio (con_id, img_imagem) values (?, ?)";
 
         let valores = [entidade.consorcio.id, entidade.imagem];
@@ -18,6 +19,7 @@ export default class ImagemConsorcioRepository extends Repository{
     }
 
     async deletar(id){
+
         let sql = "delete  from tb_imagem_consorcio where img_id = ?";
         let valores = [id];
 
@@ -27,6 +29,7 @@ export default class ImagemConsorcioRepository extends Repository{
     }
 
     async deletarPorConsorcio(idConsorcio){
+
         let sql = "delete from tb_imagem_consorcio where con_id = ?";
         let valores = [id];
 
@@ -36,6 +39,7 @@ export default class ImagemConsorcioRepository extends Repository{
     }
 
     async listarPorConsorcio(idConsorcio){
+
         let sql = "select * from tb_imagem_consorcio where con_id = ?";
         let valores = [idConsorcio];
 

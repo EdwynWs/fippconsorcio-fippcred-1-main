@@ -13,35 +13,35 @@ export default class UsuarioController{
         this.#repoUsuario = new UsuarioRepository();
     }
 
-async cadastroUsuario(req, res){
-    try{
-        let {usuarioNome, usuarioEmail, usuarioSenha, usuarioAtivo} = req.body;
+    async cadastroUsuario(req, res){
+        try{
+            let {usuarioNome, usuarioEmail, usuarioSenha, usuarioAtivo} = req.body;
 
-        usuarioAtivo = usuarioAtivo === 'N' ? 'N' : 'S';
-        let existente = await this.#repoUsuario.buscarPorEmail(usuarioEmail);
-        
-        if(existente){
-            return res.status(400).json({msg: "Email já cadastrado"});
+            usuarioAtivo = usuarioAtivo === 'N' ? 'N' : 'S';
+            let existente = await this.#repoUsuario.buscarPorEmail(usuarioEmail);
+
+            if(existente){
+                return res.status(400).json({msg: "Email já cadastrado"});
+            }
+
+            let senhaHash = await bcrypt.hash(usuarioSenha, 10);
+
+            let usuario = new UsuarioEntity(null, usuarioNome, usuarioEmail, senhaHash, usuarioAtivo);
+
+            if(usuario.validar()){
+                let usuarioCadastrado = await this.#repoUsuario.cadastrarUsuario(usuario);
+
+                return res.status(201).json(usuarioCadastrado);
+            }
+            else{
+                return res.status(400).json({msg: "Parâmetros inválidos"});
+            }
         }
-
-        let senhaHash = await bcrypt.hash(usuarioSenha, 10);
-
-        let usuario = new UsuarioEntity(null, usuarioNome, usuarioEmail, senhaHash, usuarioAtivo);
-
-        if(usuario.validar()){
-            let usuarioCadastrado = await this.#repoUsuario.cadastrarUsuario(usuario);
-
-            return res.status(201).json(usuarioCadastrado);
-        }
-        else{
-            return res.status(400).json({msg: "Parâmetros inválidos"});
+        catch(error){
+            console.error(error);
+            return res.status(500).json({msg: "Erro ao processar requisição!"});
         }
     }
-    catch(error){
-        console.error(error);
-        return res.status(500).json({msg: "Erro ao processar requisição!"});
-    }
-}
 
     async listarUsuarios(req, res){
         try{
@@ -83,7 +83,7 @@ async cadastroUsuario(req, res){
     }
 
     async login(req, res){
-    try{
+     try{
         let { usuarioEmail, usuarioSenha } = req.body;
 
         let usuario = await this.#repoUsuario.buscarPorEmail(usuarioEmail);
@@ -128,11 +128,11 @@ async cadastroUsuario(req, res){
 
         return res.status(200).json({ token });
 
-    } catch(error){
-        console.error(error);
-        return res.status(500).json({msg: "Erro no login"});
+        } catch(error){
+            console.error(error);
+            return res.status(500).json({msg: "Erro no login"});
+        }
     }
-}
 
 
     async usuarioLogado(req, res){
@@ -227,33 +227,30 @@ async cadastroUsuario(req, res){
     }
 
     async deletar(req, res){
-    try{
-        const { id } = req.params;
-
-        let usuario = await this.#repoUsuario.obter(id);
-
-        if(!usuario){
-            return res.status(404).json({
-                msg: "Usuario não encontrado"
+        try{
+            const { id } = req.params;
+            
+            let usuario = await this.#repoUsuario.obter(id);
+            
+            if(!usuario){
+                return res.status(404).json({
+                    msg: "Usuario não encontrado"
+                });
+            }
+            
+            if(await this.#repoUsuario.deletar(id)){
+                return res.status(200).json({
+                    msg: "Usuario excluido com sucesso!"
+                });
+            }
+            
+            throw new Error("Erro ao excluir usuario do banco de dados!");
+            
+        } catch(error){
+            console.error(error);
+            return res.status(500).json({
+                msg: "Erro ao processar a requisição!"
             });
         }
-
-        if(await this.#repoUsuario.deletar(id)){
-            return res.status(200).json({
-                msg: "Usuario excluido com sucesso!"
-            });
-        }
-
-        throw new Error("Erro ao excluir usuario do banco de dados!");
-
-    } catch(error){
-        console.error(error);
-        return res.status(500).json({
-            msg: "Erro ao processar a requisição!"
-        });
     }
 }
-}
-
-
- 

@@ -1,6 +1,5 @@
 import Repository from "./repository.js";
 
-
 export default class SaldoAdministradorRepositoy extends Repository{
 
     constructor(){
@@ -8,8 +7,8 @@ export default class SaldoAdministradorRepositoy extends Repository{
     }
 
     async buscarPorUsuario(usuarioId){
-        let sql = "SELECT * FROM tb_saldoadministrador WHERE usu_id = ?";
 
+        let sql = "SELECT * FROM tb_saldoadministrador WHERE usu_id = ?";
         let valores = [usuarioId];
 
         let resultado = await this.banco.ExecutaComando(sql, valores);
@@ -21,10 +20,9 @@ export default class SaldoAdministradorRepositoy extends Repository{
         return null;
     }
 
-        async criarSaldoInicial(usuarioId){
+    async criarSaldoInicial(usuarioId){
 
-        let sql = `INSERT INTO tb_saldoadministrador (usu_id, sad_valor, sad_dataatualizacao) VALUES (?, ?, NOW())`;
-
+        let sql = "INSERT INTO tb_saldoadministrador (usu_id, sad_valor, sad_dataatualizacao) VALUES (?, ?, NOW())";
         let valores = [ usuarioId, 0];
 
         await this.banco.ExecutaComando(sql, valores);
@@ -34,9 +32,8 @@ export default class SaldoAdministradorRepositoy extends Repository{
 
 
     async creditar(adminId, valor){
-        //Quando gerar o pagamento, creditar na tabela saldo de administrador
 
-       let sql = `UPDATE tb_saldoadministrador SET sad_valor = sad_valor + ?, sad_dataatualizacao = NOW()WHERE usu_id = ?`;
+        let sql = "UPDATE tb_saldoadministrador SET sad_valor = sad_valor + ?, sad_dataatualizacao = NOW()WHERE usu_id = ?";
         let valores = [valor, adminId];
 
         let resultado = await this.banco.ExecutaComandoNonQuery(sql, valores);

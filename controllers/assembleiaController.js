@@ -185,15 +185,9 @@ export default class AssembleiaController {
 
             await this.#repoCota.marcarContemplada(cotaSorteada.cot_id);
 
-            await this.#repoAssembleia.registrarResultado(
-                ass_id,
-                cotaSorteada.cot_id
-            );
+            await this.#repoAssembleia.registrarResultado(ass_id, cotaSorteada.cot_id);
 
-            let debito = await this.#repoSaldoCon.debitar(
-                con_id,
-                consorcio.con_valorpremio
-            );
+            let debito = await this.#repoSaldoCon.debitar(con_id, consorcio.con_valorpremio);
 
             if (!debito) {
                 await this.#repo.banco.Rollback();

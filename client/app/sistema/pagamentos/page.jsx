@@ -89,7 +89,7 @@ useEffect(() => {
     async function carregarCotas(){
 
     let response = await api.get("cota/minhas");
-
+    
     if(response){
 
         setCotas(response);
@@ -198,7 +198,7 @@ useEffect(() => {
                                 className="form-control"
                                 placeholder="200"
                                 value={valor}
-                                readOnly
+                                onChange={(e) => setValor(e.target.value)}
                                 style={{
                                     height: "50px",
                                     borderRadius: "12px"

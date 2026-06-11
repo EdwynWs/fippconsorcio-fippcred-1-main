@@ -9,6 +9,7 @@ export default class UsuarioRepository extends Repository{
     }
 
     async cadastrarUsuario(usuario){
+
         let sql = "INSERT INTO tb_usuario (usu_nome, usu_email, usu_senha, usu_ativo) VALUES (?, ?, ?, ?)";
         let valores = [usuario.usuarioNome, usuario.usuarioEmail, usuario.usuarioSenha, usuario.usuarioAtivo];
 
@@ -20,6 +21,7 @@ export default class UsuarioRepository extends Repository{
     }
 
     async listarUsuarios(){
+
         let sql = "SELECT * FROM tb_usuario";
         let listaUsuarios = [];
 
@@ -32,6 +34,7 @@ export default class UsuarioRepository extends Repository{
     }
 
     async inativarUsuario(id){
+
         let sql = "update tb_usuario set usu_ativo = ? where usu_id = ?";
         let valores = ['N', id];
 
@@ -41,6 +44,7 @@ export default class UsuarioRepository extends Repository{
     }
 
     async obter(id){
+
         let sql = "select * from tb_usuario where usu_id = ?";
         let valores = [id];
 
@@ -55,6 +59,7 @@ export default class UsuarioRepository extends Repository{
     }
 
     async buscarPorEmail(email){
+
         let sql = "SELECT * FROM tb_usuario WHERE usu_email = ?";
         let valores = [email];
         
@@ -69,6 +74,7 @@ export default class UsuarioRepository extends Repository{
     }
 
     async buscarPorId(id){
+
         let sql = "SELECT * FROM tb_usuario WHERE usu_id = ?";
         let valores = [id];
     
@@ -82,6 +88,7 @@ export default class UsuarioRepository extends Repository{
     }
     
     async alterar(entidade){
+
         let sql = "update tb_usuario set usu_nome =?, usu_email = ?, usu_senha = ?, usu_ativo = ? Where usu_id = ?";
         let valores = [entidade.usuarioNome, entidade.usuarioEmail, entidade.usuarioSenha, entidade.usuarioAtivo, entidade.usuarioId];
 
@@ -91,6 +98,7 @@ export default class UsuarioRepository extends Repository{
     }
 
     async deletar(id){
+        
         let sql = "delete from tb_usuario where usu_id = ?";
         let valores = [id];
 
@@ -98,7 +106,5 @@ export default class UsuarioRepository extends Repository{
 
         return result;
     }
-    
-    
-    
+   
 }

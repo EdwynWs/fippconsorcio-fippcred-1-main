@@ -9,7 +9,6 @@ export default class PagamentoService {
         const response = await axios.post(
             API_URL,
             {
-
                 frequency: "ONE_TIME",
 
                 methods: ["PIX"],

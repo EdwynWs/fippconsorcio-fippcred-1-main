@@ -42,8 +42,7 @@ export default class ConsorcioController{
 
             //não recebe req.body direto, mas do jwt
             let usuarioId = req.usuario.usu_id;
-            let {consorcioNome, consorcioQuantCotas, consorcioValorPremio, consorcioTaxaAdm, 
-                consorcioFundoReserva, consorcioDiaAssembleia, consorcioDataInicio, consorcioDataFim } = req.body;
+            let {consorcioNome, consorcioQuantCotas, consorcioValorPremio, consorcioTaxaAdm, consorcioFundoReserva, consorcioDiaAssembleia, consorcioDataInicio, consorcioDataFim } = req.body;
 
            //calculando o valorMensal direto já
             consorcioValorPremio = Number(consorcioValorPremio);
@@ -54,10 +53,7 @@ export default class ConsorcioController{
 
             let valorBase = consorcioValorPremio / consorcioQuantCotas;
 
-            let consorcioValorMensal =
-                valorBase +
-                (valorBase * taxa) +
-                (valorBase * fundo);
+            let consorcioValorMensal = valorBase + (valorBase * taxa) + (valorBase * fundo);
 
             let consorcioStatus = "EM PROCESSO";
             if (!consorcioDataInicio) {
@@ -71,11 +67,9 @@ export default class ConsorcioController{
                 dataFim.getMonth() + Number(consorcioQuantCotas)
             );
 
-            consorcioDataFim =
-                dataFim.toISOString().split("T")[0];
+            consorcioDataFim = dataFim.toISOString().split("T")[0];
 
-            let consorcio = new ConsorcioEntity(null, consorcioNome, usuarioId, consorcioQuantCotas, consorcioValorPremio, taxa, fundo, consorcioValorMensal,
-                consorcioDiaAssembleia, consorcioDataInicio, consorcioDataFim, consorcioStatus);
+            let consorcio = new ConsorcioEntity(null, consorcioNome, usuarioId, consorcioQuantCotas, consorcioValorPremio, taxa, fundo, consorcioValorMensal, consorcioDiaAssembleia, consorcioDataInicio, consorcioDataFim, consorcioStatus);
                 
              if(consorcio.validar()){
                 
@@ -159,36 +153,31 @@ export default class ConsorcioController{
 
         let usuId = req.usuario.usu_id;
 
-        let lista =
-            await this.#repoConsorcio
-            .listarMeusConsorcios(usuId);
+        let lista = await this.#repoConsorcio.listarMeusConsorcios(usuId);
 
         return res.status(200).json(lista);
 
+        }
+        catch(error){
+            console.log(error);
+            return res.status(500).json({
+                msg:"Erro interno"
+            });
+        }
     }
-    catch(error){
 
-        console.log(error);
+    async listarDisponiveis(req, res) {
+        try {
+            let usuId = req.usuario.usu_id;
 
-        return res.status(500).json({
-            msg:"Erro interno"
-        });
+            let lista = await this.#repoConsorcio.listarDisponiveis(usuId);
+
+            return res.status(200).json(lista);
+
+        } catch (error) {
+            console.log(error);
+            return res.status(500).json({msg: "Erro interno"});
+        }
     }
-}
-
- async listarDisponiveis(req, res) {
-    try {
-        let usuId = req.usuario.usu_id;
-
-        let lista = await this.#repoConsorcio.listarDisponiveis(usuId);
-
-        return res.status(200).json(lista);
-
-    } catch (error) {
-        console.log(error);
-
-        return res.status(500).json({msg: "Erro interno"});
-    }
-}
 
 }

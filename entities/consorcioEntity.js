@@ -192,11 +192,6 @@ export default class ConsorcioEntity {
     }
 
     toJSON() {
-         console.log(
-        this.#consorcioNome,
-        this.#imagem,
-        this.#extensao
-    );
         return {
             id: this.#consorcioId,
             nome: this.#consorcioNome,

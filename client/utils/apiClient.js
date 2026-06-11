@@ -72,7 +72,6 @@ export default class ApiClient {
         return json;
     }
     else{
-console.log("ERRO API:", json);
         toast.error(json.msg || "Erro na requisição");
 
         return null;

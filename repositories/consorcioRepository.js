@@ -9,6 +9,7 @@ export default class ConsorcioRepository extends Repository{
     }
 
     async cadastrarConsorcio(consorcio){
+
         let sql = "INSERT INTO tb_consorcio (con_nome, usu_id, con_quantidadecotas, con_valorpremio, con_taxaadministracao, con_fundoreserva, con_valormensal, con_diaassembleia, con_datainicio, con_datafim, con_status, con_imagem, con_imagem_extensao) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         let valores = [consorcio.consorcioNome, consorcio.usuarioId, consorcio.consorcioQuantCotas, consorcio.consorcioValorPremio, consorcio.consorcioTaxaAdm, 
@@ -25,6 +26,7 @@ export default class ConsorcioRepository extends Repository{
 
 
     async listarConsorcios(){
+
         let sql = "select * from tb_consorcio";
         let listaConsorcio = [];
         let colunas = await this.banco.ExecutaComando(sql);
@@ -34,25 +36,21 @@ export default class ConsorcioRepository extends Repository{
         }
         return listaConsorcio;
     }
+
     async buscarPorId(id){
 
-    let sql = `
-        SELECT *
-        FROM tb_consorcio
-        WHERE con_id = ?
-    `;
+        let sql = `SELECT * FROM tb_consorcio WHERE con_id = ?`;
 
-    let valores = [id];
+        let valores = [id];
 
-    let resultado =
-        await this.banco.ExecutaComando(sql, valores);
+        let resultado = await this.banco.ExecutaComando(sql, valores);
 
-    if(resultado.length > 0){
-        return resultado[0];
+        if(resultado.length > 0){
+            return resultado[0];
+        }
+
+        return null;
     }
-
-    return null;
-}
 
     async finalizarConsorcio(con_id){
         let sql = "UPDATE tb_consorcio SET con_status = 'FINALIZADO', con_datafim = NOW() WHERE con_id = ?";
@@ -62,68 +60,33 @@ export default class ConsorcioRepository extends Repository{
 
     async listarMeusConsorcios(usuId) {
 
-    let sql = `
-        SELECT *
-        FROM tb_consorcio
-        WHERE usu_id = ?
-    `;
+        let sql = `SELECT * FROM tb_consorcio WHERE usu_id = ?`;
 
-    let resultado =
-        await this.banco.ExecutaComando(
-            sql,
-            [usuId]
-        );
+        let resultado = await this.banco.ExecutaComando(sql, [usuId]);
 
-    let lista = [];
+        let lista = [];
 
-    for(let item of resultado){
-        lista.push(
-            ConsorcioEntity
-                .toMap(item)
-                .toJSON()
-        );
+        for(let item of resultado){
+                lista.push(ConsorcioEntity.toMap(item).toJSON()
+            );
+        }
+
+        return lista;
     }
 
-    return lista;
-}
+    async listarDisponiveis(usuId) {
 
-async listarDisponiveis(usuId) {
+        let sql = `SELECT DISTINCT co.* FROM tb_consorcio co INNER JOIN tb_cota c ON c.con_id = co.con_id WHERE co.con_status = 'EM PROCESSO' AND co.usu_id <> ? AND c.usu_id IS NULL AND NOT EXISTS (SELECT 1 FROM tb_cota cx WHERE cx.con_id = co.con_id AND cx.usu_id = ?)`;
 
-    let sql = `
-        SELECT DISTINCT
-            co.*
-        FROM tb_consorcio co
+        let resultado = await this.banco.ExecutaComando(sql,[usuId, usuId]);
 
-        INNER JOIN tb_cota c
-            ON c.con_id = co.con_id
+        let lista = [];
 
-        WHERE co.con_status = 'EM PROCESSO'
-        AND co.usu_id <> ?
-        AND c.usu_id IS NULL
-        AND NOT EXISTS (
-            SELECT 1
-            FROM tb_cota cx
-            WHERE cx.con_id = co.con_id
-            AND cx.usu_id = ?
-        )
-    `;
+        for(let item of resultado){
+            lista.push(ConsorcioEntity.toMap(item).toJSON()
+            );
+        }
 
-    let resultado =
-        await this.banco.ExecutaComando(
-            sql,
-            [usuId, usuId]
-        );
-
-    let lista = [];
-
-    for(let item of resultado){
-        lista.push(
-            ConsorcioEntity
-                .toMap(item)
-                .toJSON()
-        );
+        return lista;
     }
-
-    return lista;
-}
 }

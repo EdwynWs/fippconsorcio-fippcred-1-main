@@ -21,9 +21,7 @@ export default class PagamentoController {
         try {
             
             let { valor, cot_id, ass_id } = req.body;
-console.log("VALOR RECEBIDO:", valor);
-console.log("COTA:", cot_id);
-console.log("ASSEMBLEIA:", ass_id);
+
             if (!ass_id || ass_id === "") {
 
                 return res.status(400).json({
@@ -48,11 +46,7 @@ console.log("ASSEMBLEIA:", ass_id);
                 });
             }
 
-            let pagamentoExistente =
-                await this.#repoPagamento.buscarPagamentoAberto(
-                    cot_id,
-                    ass_id
-                );
+            let pagamentoExistente = await this.#repoPagamento.buscarPagamentoAberto(cot_id, ass_id);
 
             if (pagamentoExistente) {
 
@@ -71,31 +65,14 @@ console.log("ASSEMBLEIA:", ass_id);
                 }
             }
 
-            let usuario =
-            await this.#repoUsuario.buscarPorId(
-                req.usuario.usu_id
-            );
-
+            let usuario = await this.#repoUsuario.buscarPorId(req.usuario.usu_id);
             let service = new PagamentoService();
 
-            let resposta = await service.gerarPix(
-                valor,
-                "Parcela consórcio",
-                usuario
-            );
+            let resposta = await service.gerarPix(valor, "Parcela consórcio", usuario);
 
-            let pagamentoId = await this.#repoPagamento.criar({
-                cot_id,
-                ass_id,
-                pag_valor: valor,
-                pag_status: "PENDENTE"
-            });
+            let pagamentoId = await this.#repoPagamento.criar({cot_id, ass_id, pag_valor: valor, pag_status: "PENDENTE"});
 
-
-            await this.#repoPagamento.atualizarGatewayId(
-                pagamentoId,
-                resposta.data.id
-            );
+            await this.#repoPagamento.atualizarGatewayId(pagamentoId, resposta.data.id);
 
             return res.json({
                 paymentUrl: resposta.data.url,
@@ -106,11 +83,7 @@ console.log("ASSEMBLEIA:", ass_id);
         catch (error) {
 
             console.error("ERRO COMPLETO:");
-            console.error(
-                error.response?.data ||
-                error.message ||
-                error
-            );
+            console.error(error.response?.data || error.message || error);
 
             return res.status(500).json({
                 msg: "Erro ao gerar PIX",
@@ -124,14 +97,9 @@ console.log("ASSEMBLEIA:", ass_id);
         try {
 
             let { cotId } = req.params;
-
-            let lista =
-                await this.#repoPagamento.listarPorCota(
-                    cotId
-                );
+            let lista =await this.#repoPagamento.listarPorCota(cotId);
 
             if (lista.length === 0) {
-
                 return res.status(404).json({
                     msg: "Nenhum pagamento encontrado"
                 });
@@ -155,11 +123,7 @@ console.log("ASSEMBLEIA:", ass_id);
         try {
 
             const { gatewayId } = req.params;
-
-            const pagamento =
-                await this.#repoPagamento.buscarPorGatewayId(
-                    gatewayId
-                );
+            const pagamento = await this.#repoPagamento.buscarPorGatewayId(gatewayId);
 
             if (!pagamento) {
 

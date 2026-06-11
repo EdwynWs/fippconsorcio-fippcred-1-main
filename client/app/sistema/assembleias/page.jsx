@@ -7,9 +7,7 @@ import { useSearchParams } from "next/navigation";
 
 export default function AssembleiaPage() {
     const searchParams = useSearchParams();
-    console.log(searchParams.toString());
     const conId = searchParams.get("consorcio");
-    console.log("CON_ID:", conId);
 
     const [assembleias, setAssembleias] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -20,7 +18,6 @@ export default function AssembleiaPage() {
         try {
 
             const response = await api.get("usuario/logado");
-console.log("USUARIO:", response);
             setUsuario(response);
 
         } catch (error) {
