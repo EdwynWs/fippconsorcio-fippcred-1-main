@@ -1,0 +1,919 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Sistema de Gerenciamento de Consórcios - FIPP",
+    "description": "Código completo do sistema de consórcio",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5001/"
+    }
+  ],
+  "paths": {
+    "/usuario/": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Retorna uma lista de todos os usuarios cadastrados",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Cadastra um determinado usuario",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "usuarioNome": {
+                    "example": "any"
+                  },
+                  "usuarioEmail": {
+                    "example": "any"
+                  },
+                  "usuarioSenha": {
+                    "example": "any"
+                  },
+                  "usuarioAtivo": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usuario/logado": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/usuario/{id}/inativar": {
+      "patch": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Inativa um usuario atraves do seu ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/usuario/login": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Realiza login do usuario",
+        "description": "Autentica o usuário e retorna um token JWT",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "usuarioEmail": {
+                    "example": "any"
+                  },
+                  "usuarioSenha": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usuario/logout": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Realiza logout do usuario",
+        "description": "Remove o cookie de autenticação do usuário",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/usuario/{id}": {
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Realiza a alteração de um usuario",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "usuarioNome": {
+                    "example": "any"
+                  },
+                  "usuarioEmail": {
+                    "example": "any"
+                  },
+                  "usuarioSenha": {
+                    "example": "any"
+                  },
+                  "usuarioAtivo": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Busca um usuario especifico pelo seu ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "['Deletar um usuario identificado pelo ID']",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/consorcio/": {
+      "post": {
+        "tags": [
+          "Consorcios"
+        ],
+        "summary": "Cria um novo consorcio",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "consorcioNome": {
+                    "example": "any"
+                  },
+                  "consorcioQuantCotas": {
+                    "example": "any"
+                  },
+                  "consorcioValorPremio": {
+                    "example": "any"
+                  },
+                  "consorcioTaxaAdm": {
+                    "example": "any"
+                  },
+                  "consorcioFundoReserva": {
+                    "example": "any"
+                  },
+                  "consorcioDiaAssembleia": {
+                    "example": "any"
+                  },
+                  "consorcioDataInicio": {
+                    "example": "any"
+                  },
+                  "consorcioDataFim": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Consorcios"
+        ],
+        "summary": "['Lista todos os consorcios']",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/consorcio/disponiveis": {
+      "get": {
+        "tags": [
+          "Consorcios"
+        ],
+        "summary": "['Lista disponivei']",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/consorcio/meus": {
+      "get": {
+        "tags": [
+          "Consorcios"
+        ],
+        "summary": "['Lista meus']",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/pagamento/": {
+      "post": {
+        "tags": [
+          "Pagamentos"
+        ],
+        "summary": "Gera um PIX para pagamento",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "valor": {
+                    "example": "any"
+                  },
+                  "cot_id": {
+                    "example": "any"
+                  },
+                  "ass_id": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagamento/{id}": {
+      "get": {
+        "tags": [
+          "Pagamentos"
+        ],
+        "summary": "Busca um pagamento pela ID da cota fornecida",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/pagamento/status/{gatewayId}": {
+      "get": {
+        "tags": [
+          "Pagamentos"
+        ],
+        "summary": "Status do Pagamento",
+        "description": "",
+        "parameters": [
+          {
+            "name": "gatewayId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/webhook/pagamento": {
+      "post": {
+        "tags": [
+          "webhook"
+        ],
+        "summary": "Recebe uma requisição do AbacatePay",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "example": "any"
+                  },
+                  "data": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cota/": {
+      "post": {
+        "tags": [
+          "Cotas"
+        ],
+        "summary": "['Vincular cota para um usuario']",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cotId": {
+                    "example": "any"
+                  },
+                  "usuId": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cota/gestao": {
+      "get": {
+        "summary": "['Lista todas as cotas'];",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/cota/minhas": {
+      "get": {
+        "tags": [
+          "Consorcios"
+        ],
+        "summary": "['Lista cota do determinado usuario']",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/cota/participar": {
+      "post": {
+        "tags": [
+          "Consorcios"
+        ],
+        "summary": "['Participar']",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "consorcioId": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/assembleia/consorcio/{con_id}": {
+      "get": {
+        "tags": [
+          "Assembleia"
+        ],
+        "summary": "Rota para listar",
+        "description": "",
+        "parameters": [
+          {
+            "name": "con_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/assembleia/{ass_id}/pode-realizar": {
+      "get": {
+        "tags": [
+          "Assembleia"
+        ],
+        "summary": "Rota para verificar se ainda tem assembleia disponivel",
+        "description": "",
+        "parameters": [
+          {
+            "name": "ass_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    },
+    "/assembleia/{ass_id}/realizar": {
+      "post": {
+        "tags": [
+          "Assembleia"
+        ],
+        "summary": "realizar o sorteio da assembleia",
+        "description": "",
+        "parameters": [
+          {
+            "name": "ass_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "jwt": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "jwt": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "token",
+        "description": "JWT armazenado em cookie"
+      }
+    },
+    "schemas": {
+      "usuario": {
+        "type": "object",
+        "properties": {
+          "usuarioNome": {
+            "type": "string",
+            "example": "Pedro"
+          },
+          "usuarioEmail": {
+            "type": "string",
+            "example": "pedro@gmail.com"
+          },
+          "usuarioSenha": {
+            "type": "string",
+            "example": "123456"
+          }
+        }
+      },
+      "login": {
+        "type": "object",
+        "properties": {
+          "usuarioEmail": {
+            "type": "string",
+            "example": "pedro@gmail.com"
+          },
+          "usuarioSenha": {
+            "type": "string",
+            "example": "123456"
+          }
+        }
+      },
+      "consorcio": {
+        "type": "object",
+        "properties": {
+          "consorcioNome": {
+            "type": "string",
+            "example": "Consórcio Civic"
+          },
+          "consorcioQuantCotas": {
+            "type": "number",
+            "example": 60
+          },
+          "consorcioValorPremio": {
+            "type": "number",
+            "example": 80000
+          },
+          "consorcioTaxaAdm": {
+            "type": "number",
+            "example": 15
+          },
+          "consorcioFundoReserva": {
+            "type": "number",
+            "example": 5
+          },
+          "consorcioDiaAssembleia": {
+            "type": "number",
+            "example": 10
+          },
+          "consorcioDataInicio": {
+            "type": "string",
+            "example": "2026-06-01"
+          }
+        }
+      },
+      "pagamento": {
+        "type": "object",
+        "properties": {
+          "valor": {
+            "type": "number",
+            "example": 1000
+          },
+          "cot_id": {
+            "type": "number",
+            "example": 1
+          },
+          "ass_id": {
+            "type": "number",
+            "example": 1
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "jwt": []
+    }
+  ]
+}
